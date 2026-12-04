@@ -107,11 +107,11 @@ abstract class GenericSQLGenerator {
 		return '('.join(', ', $escapedValues).')';
 	}
 
-	function generateSelect(Criteria $criteria, array $fields = null) {
+	function generateSelect(Criteria $criteria, ?array $fields = null) {
 		return join(' ', $this->generateSelectComponents($criteria, $fields));
 	}
 
-	function generateSelectComponents(Criteria $criteria, array $fields = null) {
+	function generateSelectComponents(Criteria $criteria, ?array $fields = null) {
 		$self = $this;
 		$components = array('keyword'=>'SELECT');
 

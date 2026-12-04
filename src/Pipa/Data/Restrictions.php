@@ -147,7 +147,7 @@ abstract class Restrictions {
 		return Limit::slice($offset, $length);
 	}
 
-	static function sql($sql, array $parameters = null) {
+	static function sql($sql, ?array $parameters = null) {
 		return new SQLExpression($sql, $parameters);
 	}
 }

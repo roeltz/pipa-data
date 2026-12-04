@@ -17,7 +17,7 @@ class Field {
 		}
 	}
 
-	function __construct($name, Collection $collection = null) {
+	function __construct($name, ?Collection $collection = null) {
 		$this->name = $name;
 		$this->collection = $collection;
 	}

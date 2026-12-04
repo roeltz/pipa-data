@@ -16,26 +16,30 @@ class CallbackCursor implements Cursor {
 
 	protected $eof;
 
-	function __construct(callable $next, callable $rewind = null) {
+	function __construct(callable $next, ?callable $rewind = null) {
 		$this->nextCallback = $next;
 		$this->rewindCallback = $rewind;
 		$this->eof = new stdClass;
 	}
 
+	#[\ReturnTypeWillChange]
 	function current() {
 		return $this->current;
 	}
 
+	#[\ReturnTypeWillChange]
 	function key() {
 		return $this->index;
 	}
 
+	#[\ReturnTypeWillChange]
 	function next() {
 		$this->index++;
 		$callback = $this->nextCallback;
 		$this->current = $callback($this->eof);
 	}
 
+	#[\ReturnTypeWillChange]
 	function rewind() {
 		$this->index = 0;
 		if ($this->rewindCallback) {
@@ -45,6 +49,7 @@ class CallbackCursor implements Cursor {
 		$this->next();
 	}
 
+	#[\ReturnTypeWillChange]
 	function valid() {
 		return $this->current !== $this->eof;
 	}
